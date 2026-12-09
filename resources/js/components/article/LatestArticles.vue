@@ -12,6 +12,7 @@
       </el-card>
     </article>
     <div v-if="articles && !articles.length">No articles.</div>
+    <div v-if="loadFailed">Could not load the news.</div>
   </section>
 </template>
 
@@ -25,7 +26,7 @@ export default {
     limit: Number,
   },
   computed: {
-    ...mapState('articles', ['articles']),
+    ...mapState('articles', ['articles', 'loadFailed']),
   },
   methods: {
     ...mapActions('articles', ['loadArticles']),
