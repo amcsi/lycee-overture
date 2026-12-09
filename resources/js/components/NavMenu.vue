@@ -49,10 +49,10 @@
 import FlagImage from './common/FlagImage.vue';
 
 function getLocaleChangeUrl(vueComponent, locale) {
-  let url = vueComponent.$route.fullPath;
-  url += url.indexOf('?') >= 0 ? '&' : '?';
-  url += `locale=${locale}`;
-  return url;
+  const url = new URL(vueComponent.$route.fullPath, window.location.origin);
+  // Replace rather than append, so locale params don't pile up if one is already in the URL.
+  url.searchParams.set('locale', locale);
+  return url.pathname + url.search + url.hash;
 }
 
 /** @class NavMenu */
