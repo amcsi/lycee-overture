@@ -30,7 +30,7 @@ class UpsertTest extends TestCase
 
         $connection = $this->createMock(ConnectionInterface::class);
         $grammar = $this->createMock(Grammar::class);
-        $processor = $this->createMock(Processor::class);
+        $processor = $this->createStub(Processor::class);
 
         $insertPart = 'insertPart';
         $grammar->expects($this->once())->method('compileInsert')->willReturn($insertPart);
