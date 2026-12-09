@@ -8,8 +8,10 @@ jobs:
   tests:
     name: Run tests
     runs-on: ubuntu-latest
-    container:
-      image: kirschbaumdevelopment/laravel-test-runner:8.5
+    env:
+      # Overrides .env.ci, because without a job container MySQL is reached through the mapped port.
+      DB_HOST: 127.0.0.1
+      DB_PORT: 33306
     services:
       mysql:
         image: mysql:5.7
@@ -23,6 +25,15 @@ jobs:
     steps:
       - name: Check out the repo
         uses: actions/checkout@v4
+
+      # Instead of a prebuilt test-runner image, so CI gets the latest PHP patch release. Older patch releases have
+      # security advisories that roave/security-advisories refuses to install on.
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.5"
+          extensions: pdo_mysql, pcntl, zip, gd
+          tools: composer
 
       - name: Install composer dependencies
         run: |
